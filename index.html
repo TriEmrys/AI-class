@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suno + Ableton — Complete Course</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--suno:#1DB954;--ableton:#FF6B35;--expert:#a855f7;--bg:#0d0d0d;--surface:#161616;--surface2:#1e1e1e;--surface3:#252525;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);--text:#f0f0f0;--text2:#a0a0a0;--text3:#555;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7;}
+.hero{background:linear-gradient(135deg,#0d0d0d 0%,#0f1a14 40%,#140d1a 100%);border-bottom:1px solid var(--border);padding:56px 40px 48px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;left:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(29,185,84,0.1) 0%,transparent 65%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-40px;width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,0.08) 0%,transparent 65%);pointer-events:none;}
+.hero-inner{max-width:940px;margin:0 auto;position:relative;}
+.hero-badges{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.badge{font-size:11px;font-weight:600;letter-spacing:.06em;padding:4px 12px;border-radius:99px;text-transform:uppercase;}
+.badge-suno{background:rgba(29,185,84,.15);color:var(--suno);border:1px solid rgba(29,185,84,.25);}
+.badge-ableton{background:rgba(255,107,53,.15);color:var(--ableton);border:1px solid rgba(255,107,53,.25);}
+.badge-expert{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.25);}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(28px,5vw,50px);font-weight:400;line-height:1.15;margin-bottom:14px;color:#fff;}
+.hero h1 em{font-style:italic;color:var(--suno);}
+.hero-sub{font-size:16px;color:var(--text2);max-width:580px;margin-bottom:30px;}
+.hero-stats{display:flex;gap:28px;flex-wrap:wrap;}
+.hstat-val{font-size:26px;font-weight:600;color:#fff;}
+.hstat-lbl{font-size:11px;color:var(--text3);letter-spacing:.04em;text-transform:uppercase;margin-top:1px;}
+.sticky-bar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 40px;position:sticky;top:0;z-index:100;}
+.sticky-inner{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.prog-text{font-size:13px;color:var(--text2);white-space:nowrap;}
+.prog-track{flex:1;min-width:80px;height:4px;background:var(--surface3);border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--suno),var(--ableton),var(--expert));transition:width .5s;}
+.prog-pct{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;}
+.reset-btn{font-size:12px;color:var(--text3);background:none;border:1px solid var(--border);padding:4px 12px;border-radius:99px;cursor:pointer;font-family:inherit;transition:all .2s;}
+.reset-btn:hover{color:var(--text2);border-color:var(--border2);}
+.main{max-width:940px;margin:0 auto;padding:34px 40px 80px;}
+.level-tabs{display:flex;gap:3px;margin-bottom:26px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:4px;width:fit-content;flex-wrap:wrap;}
+.level-tab{padding:8px 18px;border-radius:calc(var(--radius) - 2px);font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--text2);transition:all .2s;font-family:inherit;}
+.level-tab.active-beginner{background:rgba(29,185,84,.15);color:var(--suno);}
+.level-tab.active-intermediate{background:rgba(255,107,53,.15);color:var(--ableton);}
+.level-tab.active-expert{background:rgba(168,85,247,.15);color:#c084fc;}
+.level-intro{margin-bottom:22px;padding:16px 20px;border-radius:var(--radius);border:1px solid;}
+.level-intro.beginner{background:rgba(29,185,84,.04);border-color:rgba(29,185,84,.15);}
+.level-intro.intermediate{background:rgba(255,107,53,.04);border-color:rgba(255,107,53,.15);}
+.level-intro.expert{background:rgba(168,85,247,.04);border-color:rgba(168,85,247,.15);}
+.level-intro h2{font-family:'DM Serif Display',serif;font-size:19px;font-weight:400;margin-bottom:5px;}
+.level-intro p{font-size:14px;color:var(--text2);line-height:1.6;}
+.module{border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;}
+.module-header{display:flex;align-items:center;gap:12px;padding:14px 17px;cursor:pointer;background:var(--surface);transition:background .15s;}
+.module-header:hover{background:var(--surface2);}
+.mod-num{width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;}
+.mod-num.beginner{background:rgba(29,185,84,.15);color:var(--suno);}
+.mod-num.intermediate{background:rgba(255,107,53,.15);color:var(--ableton);}
+.mod-num.expert{background:rgba(168,85,247,.15);color:#c084fc;}
+.mod-info{flex:1;}
+.mod-title{font-size:14px;font-weight:500;color:var(--text);}
+.mod-meta{font-size:11px;color:var(--text3);margin-top:2px;}
+.mod-prog{font-size:11px;color:var(--text3);white-space:nowrap;}
+.chevron{font-size:16px;color:var(--text3);transition:transform .25s;flex-shrink:0;}
+.chevron.open{transform:rotate(180deg);}
+.mod-body{display:none;border-top:1px solid var(--border);}
+.mod-body.open{display:block;}
+.lesson-row{display:flex;align-items:flex-start;gap:12px;padding:12px 17px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.lesson-row:last-child{border-bottom:none;}
+.lesson-row:hover,.lesson-row.expanded{background:var(--surface2);}
+.lchk{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s;cursor:pointer;}
+.lchk.done{background:var(--suno);border-color:var(--suno);}
+.lchk.done.int{background:var(--ableton);border-color:var(--ableton);}
+.lchk.done.exp{background:var(--expert);border-color:var(--expert);}
+.lchk svg{display:none;}
+.lchk.done svg{display:block;}
+.lmain{flex:1;}
+.ltitle{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;}
+.ltitle.done{color:var(--text3);text-decoration:line-through;}
+.ltags{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;}
+.ltag{font-size:11px;font-weight:500;padding:2px 8px;border-radius:99px;}
+.ltag-suno{background:rgba(29,185,84,.12);color:#5ed68a;}
+.ltag-ableton{background:rgba(255,107,53,.12);color:#ffaa88;}
+.ltag-project{background:rgba(108,99,255,.12);color:#a89fff;}
+.ltag-theory{background:rgba(168,85,247,.12);color:#c084fc;}
+.ltag-piano{background:rgba(251,191,36,.1);color:#fbbf24;}
+.lcontent{display:none;padding:15px 17px 18px 49px;border-top:1px solid var(--border);background:var(--surface);}
+.lcontent.open{display:block;animation:fi .2s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.lcontent h3{font-family:'DM Serif Display',serif;font-size:17px;font-weight:400;margin-bottom:11px;color:#fff;}
+.lcontent p{font-size:14px;color:var(--text2);margin-bottom:10px;line-height:1.75;}
+.lcontent ul,.lcontent ol{padding-left:20px;margin-bottom:10px;}
+.lcontent li{font-size:14px;color:var(--text2);margin-bottom:5px;line-height:1.6;}
+.tip-box{background:rgba(255,200,0,.06);border:1px solid rgba(255,200,0,.18);border-radius:var(--radius-sm);padding:10px 14px;margin:10px 0;font-size:13px;color:#ffd060;line-height:1.6;}
+.tip-box strong{color:#ffe080;display:block;margin-bottom:3px;}
+.step-box{background:var(--surface3);border-radius:var(--radius-sm);padding:12px 14px;margin:10px 0;}
+.step-box h4{font-size:12px;font-weight:600;color:var(--text);margin-bottom:7px;letter-spacing:.03em;text-transform:uppercase;}
+.step{display:flex;gap:9px;margin-bottom:6px;font-size:13px;color:var(--text2);}
+.sn{background:var(--suno);color:#000;font-size:11px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.sn.int{background:var(--ableton);}
+.sn.exp{background:var(--expert);color:#fff;}
+.key{display:inline-block;background:var(--surface3);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;font-size:12px;font-family:monospace;color:var(--text);margin:0 2px;}
+.quiz-section{margin-top:13px;padding-top:12px;border-top:1px solid var(--border);}
+.quiz-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:8px;}
+.quiz-q{font-size:14px;color:var(--text);margin-bottom:8px;font-weight:500;}
+.quiz-opts{display:flex;flex-direction:column;gap:5px;}
+.qopt{background:var(--surface3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 12px;font-size:13px;color:var(--text2);cursor:pointer;transition:all .15s;text-align:left;font-family:inherit;}
+.qopt:hover:not(:disabled){border-color:var(--border2);color:var(--text);}
+.qopt.correct{background:rgba(29,185,84,.12);border-color:rgba(29,185,84,.4);color:#5ed68a;}
+.qopt.wrong{background:rgba(255,80,80,.1);border-color:rgba(255,80,80,.3);color:#ff9090;}
+.qfb{font-size:13px;margin-top:7px;padding:7px 11px;border-radius:var(--radius-sm);}
+.qfb.pass{background:rgba(29,185,84,.1);color:#5ed68a;}
+.qfb.fail{background:rgba(255,80,80,.08);color:#ff9090;}
+/* PIANO */
+.piano-wrap{margin:13px 0;overflow-x:auto;}
+.piano-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px;}
+.piano-sub{font-size:12px;color:var(--text2);margin-bottom:9px;line-height:1.5;}
+.cheat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:9px;margin:11px 0;}
+.chord-card{background:var(--surface3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 13px;}
+.cc-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.cc-notes{font-size:12px;color:var(--text2);margin-bottom:4px;}
+.cc-feel{font-size:12px;color:var(--text3);font-style:italic;margin-bottom:8px;}
+.piano-keys{display:flex;height:60px;position:relative;width:fit-content;}
+.wk{width:20px;height:60px;background:#ece8df;border:1px solid #888;border-radius:0 0 3px 3px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3px;flex-shrink:0;}
+.wk.a{background:#ffd700;}
+.wk.am{background:#7c3aed;}
+.wk span{font-size:8px;color:#555;font-weight:600;}
+.bk{width:13px;height:37px;background:#181818;border:1px solid #333;border-radius:0 0 3px 3px;position:absolute;top:0;z-index:2;}
+.bk.a{background:#ffd700;}
+.bk.am{background:#7c3aed;}
+/* PROG TABLE */
+.prog-table{width:100%;border-collapse:collapse;margin:11px 0;font-size:13px;}
+.prog-table th{text-align:left;padding:7px 11px;background:var(--surface3);color:var(--text2);font-weight:500;font-size:12px;border-bottom:1px solid var(--border2);}
+.prog-table td{padding:7px 11px;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top;}
+.prog-table tr:last-child td{border-bottom:none;}
+.cn{color:var(--text);font-weight:500;}
+.pb{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;font-weight:500;margin:1px 2px 3px 0;}
+.pb-dark{background:rgba(168,85,247,.12);color:#c084fc;}
+.pb-sad{background:rgba(96,165,250,.12);color:#60a5fa;}
+.pb-pop{background:rgba(29,185,84,.12);color:#5ed68a;}
+.pb-jazz{background:rgba(251,191,36,.1);color:#fbbf24;}
+.hidden{display:none!important;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:99px;}
+@media(max-width:600px){.hero,.main{padding-left:16px;padding-right:16px;}.sticky-bar{padding:12px 16px;}.level-tab{padding:7px 12px;font-size:12px;}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badges">
+      <span class="badge badge-suno">Suno AI</span>
+      <span class="badge badge-ableton">Ableton Live Lite 12</span>
+      <span class="badge badge-expert">Expert + Music Theory</span>
+    </div>
+    <h1>Make <em>real music</em> with<br>Suno + Ableton Live Lite</h1>
+    <p style="font-family:'DM Serif Display',serif;font-style:italic;font-size:16px;color:var(--text3);margin-top:-10px;margin-bottom:0;letter-spacing:0.03em;">by TriEmrys</p>
+    <p class="hero-sub">A complete three-level course from absolute beginner to expert composer. Chord cheat sheets, piano diagrams, dark progressions, and full music theory for AI production.</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-val">3</div><div class="hstat-lbl">Levels</div></div>
+      <div class="hstat"><div class="hstat-val" id="mod-count">15</div><div class="hstat-lbl">Modules</div></div>
+      <div class="hstat"><div class="hstat-val" id="les-count">--</div><div class="hstat-lbl">Lessons</div></div>
+      <div class="hstat"><div class="hstat-val">~22 hrs</div><div class="hstat-lbl">Est. time</div></div>
+    </div>
+  </div>
+</div>
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <span class="prog-text" id="pt">0 lessons complete</span>
+    <div class="prog-track"><div class="prog-fill" id="pf"></div></div>
+    <span class="prog-pct" id="pp">0%</span>
+    <button class="reset-btn" onclick="resetProg()">Reset</button>
+  </div>
+</div>
+<div class="main">
+  <div class="level-tabs">
+    <button class="level-tab active-beginner" onclick="showLevel('beginner')">🟢 Beginner</button>
+    <button class="level-tab" onclick="showLevel('intermediate')">🟠 Intermediate</button>
+    <button class="level-tab" onclick="showLevel('expert')">🟣 Expert</button>
+  </div>
+  <div id="lv-beginner">
+    <div class="level-intro beginner"><h2>Beginner Level</h2><p>Start here with zero experience. Go from your first Suno prompt to a finished, shareable track using Ableton Live Lite 12. No instruments or music theory required.</p></div>
+    <div id="mc-beginner"></div>
+  </div>
+  <div id="lv-intermediate" class="hidden">
+    <div class="level-intro intermediate"><h2>Intermediate Level</h2><p>MIDI production, advanced Suno techniques, proper mixing, sound design, and a full EP release workflow. Build on your Beginner skills.</p></div>
+    <div id="mc-intermediate"></div>
+  </div>
+  <div id="lv-expert" class="hidden">
+    <div class="level-intro expert"><h2>Expert Level</h2><p>Master music theory for AI production: all 12 major and minor chords with interactive piano diagrams, chord progressions, dark and sad voicings, modal scales, and expert Suno prompt formulas that give you total harmonic control.</p></div>
+    <div id="mc-expert"></div>
+  </div>
+</div>
+<script>
+// ── PIANO BUILDER ──────────────────────────────────────────────
+const NOTE_ORDER=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const WHITE_NOTES=['C','D','E','F','G','A','B'];
+const IS_BLACK={'C#':1,'D#':1,'F#':1,'G#':1,'A#':1};
+const BLACK_POS={'C#':14,'D#':36,'F#':80,'G#':102,'A#':124};
+
+function buildPiano(noteArr, cls){
+  // show one octave (C4-B4) with highlights
+  const normalised = noteArr.map(n=>n.replace(/[0-9]/g,''));
+  const whites = ['C','D','E','F','G','A','B'];
+  const blackDefs = [{n:'C#',left:14},{n:'D#',left:36},{n:'F#',left:80},{n:'G#',left:102},{n:'A#',left:124}];
+  let h = '<div class="piano-keys" style="width:154px;position:relative;">';
+  whites.forEach(n=>{
+    const ac = normalised.includes(n) ? ' '+cls : '';
+    h += `<div class="wk${ac}"><span>${n}</span></div>`;
+  });
+  blackDefs.forEach(b=>{
+    const ac = normalised.includes(b.n) ? ' '+cls : '';
+    h += `<div class="bk${ac}" style="left:${b.left}px"></div>`;
+  });
+  h += '</div>';
+  return h;
+}
+
+// ── MAJOR CHORD DATA ───────────────────────────────────────────
+const MAJOR_CHORDS=[
+  {n:'C Major',notes:['C','E','G'],feel:'Bright, hopeful, neutral — the most natural starting point'},
+  {n:'D Major',notes:['D','F#','A'],feel:'Triumphant, open, anthem — great for uplifting pop'},
+  {n:'E Major',notes:['E','G#','B'],feel:'Powerful, electric, guitar-friendly'},
+  {n:'F Major',notes:['F','A','C'],feel:'Warm, grounded, folk and soul'},
+  {n:'G Major',notes:['G','B','D'],feel:'Open, country, optimistic'},
+  {n:'A Major',notes:['A','C#','E'],feel:'Confident, bright pop and rock'},
+  {n:'B Major',notes:['B','D#','F#'],feel:'Rich, tense resolution, jazz-influenced'},
+  {n:'Db Major',notes:['C#','F','G#'],feel:'Lush, cinematic, R&B and soul'},
+  {n:'Eb Major',notes:['D#','G','A#'],feel:'Soulful, warm, jazz-pop and gospel'},
+  {n:'F# Major',notes:['F#','A#','C#'],feel:'Electric, modern R&B and pop'},
+  {n:'Ab Major',notes:['G#','C','D#'],feel:'Rich, orchestral, gospel'},
+  {n:'Bb Major',notes:['A#','D','F'],feel:'Jazz standard staple, warm and round'},
+];
+
+// ── MINOR CHORD DATA ───────────────────────────────────────────
+const MINOR_CHORDS=[
+  {n:'A Minor',notes:['A','C','E'],feel:'Melancholy, timeless, the most natural minor'},
+  {n:'B Minor',notes:['B','D','F#'],feel:'Longing, introspective, indie and folk'},
+  {n:'C Minor',notes:['C','D#','G'],feel:'Dark, dramatic, Beethoven-esque intensity'},
+  {n:'D Minor',notes:['D','F','A'],feel:'"The saddest key" — deeply sorrowful, classical'},
+  {n:'E Minor',notes:['E','G','B'],feel:'Moody, guitar-natural, folk sadness'},
+  {n:'F Minor',notes:['F','G#','C'],feel:'Deeply sad, cinematic, deeply emotional'},
+  {n:'G Minor',notes:['G','A#','D'],feel:'Tense, dramatic, Baroque and metal'},
+  {n:'C# Minor',notes:['C#','E','G#'],feel:'Cold, mysterious, electronic and ambient'},
+  {n:'F# Minor',notes:['F#','A','C#'],feel:'Bitter, resigned, modern indie'},
+  {n:'G# Minor',notes:['G#','B','D#'],feel:'Eerie, unsettled, avant-garde'},
+  {n:'Bb Minor',notes:['A#','C#','F'],feel:'Heavy, soulful, R&B grief'},
+  {n:'Eb Minor',notes:['D#','F#','A#'],feel:'Desolate, hauntingly cold'},
+];
+
+function makeCheatSheet(chords, cls, noteColor){
+  return '<div class="cheat-grid">'+chords.map(c=>{
+    const noteStr = 'Notes: <strong style="color:'+noteColor+'">'+c.notes.join(' – ')+'</strong>';
+    return `<div class="chord-card"><div class="cc-name">${c.n}</div><div class="cc-notes">${noteStr}</div><div class="cc-feel">${c.feel}</div>${buildPiano(c.notes,cls)}</div>`;
+  }).join('')+'</div>';
+}
+
+function makeProgTable(rows){
+  let h='<table class="prog-table"><thead><tr><th>Progression</th><th>Key / Chords</th><th>Feel &amp; Suno use</th></tr></thead><tbody>';
+  rows.forEach(r=>{
+    const badges=r.tags.map(t=>`<span class="pb ${t.cls}">${t.label}</span>`).join('');
+    h+=`<tr><td>${badges}<br><em style="font-size:12px;color:var(--text2)">${r.name}</em></td><td class="cn">${r.key}<br><span style="font-size:12px;color:var(--text2);font-weight:400">${r.chords}</span></td><td>${r.feel}</td></tr>`;
+  });
+  return h+'</tbody></table>';
+}
+
+// ── COURSE DATA ────────────────────────────────────────────────
+const TICK='<svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+function q(q,opts,ans){return `<div class="quiz-section"><div class="quiz-label">Quick check</div><div class="quiz-q">${q}</div><div class="quiz-opts" id="Q_ID">${opts.map((o,i)=>`<button class="qopt" onclick="aQ('Q_ID',${i},${ans},this)">${o}</button>`).join('')}</div><div id="QF_ID" class="qfb" style="display:none"></div></div>`;}
+
+// Helper to create a lesson content object
+function lc(heading, body, quiz){
+  return {heading, body:'<h3>'+heading+'</h3>'+body+quiz};
+}
+
+const BEGINNER=[
+{title:"Module 1 — Welcome to music creation",meta:"5 lessons · ~50 min",lessons:[
+{t:"What is Suno AI and Ableton Live Lite?",tags:["suno","ableton"],h:"What is Suno AI and Ableton Live Lite?",
+b:`<p><strong style="color:#fff">Suno AI</strong> is an artificial intelligence music generator at suno.com. Type a description of music you want — a genre, mood, even full lyrics — and Suno produces a complete song with vocals and production in seconds. No instruments or theory needed.</p><p><strong style="color:#fff">Ableton Live Lite 12</strong> is a professional digital audio workstation (DAW) — the same type of software used by world-class producers. The Lite version is free and comes bundled with many audio interfaces.</p><div class="tip-box"><strong>💡 Why use both?</strong>Suno gives you instant musical raw material. Ableton gives you tools to shape, arrange, mix and export it. Together they let you create professional tracks as a complete beginner.</div>`,
+q:"What does Suno AI primarily do?",opts:["Records live instruments","Generates music from text descriptions","Replaces headphones","Edits video"],ans:1},
+
+{t:"How AI music generation works",tags:["suno"],h:"How AI music generation works",
+b:`<p>Suno was trained on a vast library of recorded music. It learned the patterns of genres, instruments, and structures. When you type a prompt it generates new audio matching your description — like a well-read author who can write in any style, but the work is original.</p><ul><li>Every generation is unique — same prompt = different results each time</li><li>More specific prompts generally produce better results</li><li>Suno generates ~2 minutes at a time, extendable</li><li>The audio is entirely synthesised — not sampled from real songs</li></ul><div class="tip-box"><strong>💡 Tip</strong>If you dislike a result, regenerate before changing your prompt. Random variation often produces something you prefer.</div>`,
+q:"If Suno generates something you don't like, what should you try first?",opts:["Delete your account","Write a completely different prompt","Regenerate without changing the prompt","Buy a paid plan"],ans:2},
+
+{t:"Creating your free Suno account",tags:["suno"],h:"Creating your Suno account",
+b:`<div class="step-box"><h4>Steps</h4><div class="step"><div class="sn">1</div><div>Go to <strong style="color:#fff">suno.com</strong></div></div><div class="step"><div class="sn">2</div><div>Click <strong style="color:#fff">Sign Up</strong> — use Google, Discord, or email</div></div><div class="step"><div class="sn">3</div><div>Confirm your email if prompted</div></div><div class="step"><div class="sn">4</div><div>Free accounts get <strong style="color:#fff">50 credits/day</strong> — each generation costs 5 (10 songs/day)</div></div></div><div class="tip-box"><strong>💡 Free plan</strong>Limited to non-commercial use — you can share your music publicly but not sell it. Perfect for learning.</div>`,
+q:"How many credits does a free Suno account get per day?",opts:["10","25","50","100"],ans:2},
+
+{t:"Installing Ableton Live Lite 12",tags:["ableton"],h:"Installing Ableton Live Lite 12",
+b:`<div class="step-box"><h4>Installation</h4><div class="step"><div class="sn">1</div><div>Go to <strong style="color:#fff">ableton.com</strong> and create an account</div></div><div class="step"><div class="sn">2</div><div>Enter your serial under <strong style="color:#fff">Licences</strong></div></div><div class="step"><div class="sn">3</div><div>Download and install <strong style="color:#fff">Live 12</strong></div></div><div class="step"><div class="sn">4</div><div>Sign in — your Lite licence activates automatically</div></div><div class="step"><div class="sn">5</div><div>Download the <strong style="color:#fff">Core Library</strong> on first launch (~1.5 GB)</div></div></div><p>No licence? Ableton offers a <strong style="color:#fff">free 90-day trial of Live 12 Suite</strong> at ableton.com — more powerful than Lite.</p><div class="tip-box"><strong>💡 Requirements</strong>macOS 11+ or Windows 10/11, 8 GB RAM minimum, SSD recommended.</div>`,
+q:"Where can you get a 90-day free trial of Ableton Live 12?",opts:["App Store","ableton.com","focusrite.com","Microsoft Store"],ans:1},
+
+{t:"The big picture: our complete workflow",tags:["project"],h:"The complete workflow",
+b:`<div class="step-box"><h4>Suno + Ableton workflow</h4><div class="step"><div class="sn">1</div><div><strong style="color:#fff">Ideate in Suno</strong> — prompt your idea: genre, mood, lyrics</div></div><div class="step"><div class="sn">2</div><div><strong style="color:#fff">Refine in Suno</strong> — extend, remix, or regenerate</div></div><div class="step"><div class="sn">3</div><div><strong style="color:#fff">Download</strong> — export as MP3 or WAV</div></div><div class="step"><div class="sn">4</div><div><strong style="color:#fff">Import into Ableton</strong> — drag into Arrangement View</div></div><div class="step"><div class="sn">5</div><div><strong style="color:#fff">Arrange</strong> — build intro, verse, chorus, outro</div></div><div class="step"><div class="sn">6</div><div><strong style="color:#fff">Mix</strong> — balance levels, EQ, effects</div></div><div class="step"><div class="sn">7</div><div><strong style="color:#fff">Export and share</strong></div></div></div>`,
+q:"Which step comes directly after downloading from Suno?",opts:["Mixing","Exporting","Importing into Ableton","Publishing"],ans:2}
+]},
+{title:"Module 2 — Generating music with Suno",meta:"6 lessons · ~1.25 hrs",lessons:[
+{t:"Your first generation: writing a prompt",tags:["suno"],h:"Your first Suno generation",
+b:`<div class="step-box"><h4>Steps</h4><div class="step"><div class="sn">1</div><div>Click <strong style="color:#fff">Create</strong> in the sidebar</div></div><div class="step"><div class="sn">2</div><div>Make sure <strong style="color:#fff">Custom Mode is OFF</strong></div></div><div class="step"><div class="sn">3</div><div>Type: <em style="color:#5ed68a">"upbeat indie pop, summer road trip, catchy chorus, female vocals"</em></div></div><div class="step"><div class="sn">4</div><div>Click <strong style="color:#fff">Create</strong> — wait ~30 seconds</div></div><div class="step"><div class="sn">5</div><div>Suno gives you <strong style="color:#fff">two versions</strong> — listen to both</div></div></div><div class="tip-box"><strong>💡 Always listen to both versions</strong>The one you expected to be worse is often better in unexpected ways.</div>`,
+q:"How many song versions does Suno generate per prompt?",opts:["1","2","3","4"],ans:1},
+
+{t:"Understanding genres, moods, and descriptors",tags:["suno"],h:"Crafting better prompts",
+b:`<ul><li><strong style="color:#fff">Genre:</strong> "lo-fi bedroom pop" not just "pop"</li><li><strong style="color:#fff">Mood:</strong> "melancholy", "euphoric", "slow-burn", "driving"</li><li><strong style="color:#fff">Instrumentation:</strong> "acoustic guitar, warm drums, piano"</li></ul><div class="tip-box"><strong>💡 Template</strong>[Adjective] [genre] with [instrumentation], [mood], [vocal style]<br><br><em style="color:#5ed68a">"cinematic hip-hop with strings and sampled drums, dark and triumphant, no vocals"</em></div>`,
+q:"Which prompt is most likely to produce good results?",opts:['"music"','"pop"','"upbeat synthwave with arpeggiated synths, punchy drums, no vocals"','"something nice"'],ans:2},
+
+{t:"Custom mode: writing your own lyrics",tags:["suno"],h:"Custom mode",
+b:`<div class="step-box"><h4>Steps</h4><div class="step"><div class="sn">1</div><div>Toggle <strong style="color:#fff">Custom Mode ON</strong></div></div><div class="step"><div class="sn">2</div><div>You see: <strong style="color:#fff">Style of Music</strong> and <strong style="color:#fff">Lyrics</strong> boxes</div></div><div class="step"><div class="sn">3</div><div>Style: genre/mood description</div></div><div class="step"><div class="sn">4</div><div>Lyrics: write using <span class="key">[Verse]</span> <span class="key">[Chorus]</span> <span class="key">[Bridge]</span> <span class="key">[Outro]</span> tags</div></div></div><div class="tip-box"><strong>💡 Instrumental tip</strong>Leave Lyrics empty and check Instrumental for a pure music track — perfect for importing into Ableton to layer on top of.</div>`,
+q:"What tag tells Suno where the chorus starts?",opts:["(chorus)","[Chorus]","{chorus}","//chorus//"],ans:1},
+
+{t:"Extending and remixing clips",tags:["suno"],h:"Extending and remixing",
+b:`<div class="step-box"><h4>Extending</h4><div class="step"><div class="sn">1</div><div>Click <strong style="color:#fff">⋯ menu</strong> next to your song</div></div><div class="step"><div class="sn">2</div><div>Select <strong style="color:#fff">Continue Clip</strong></div></div><div class="step"><div class="sn">3</div><div>Or pick a specific timestamp to continue from</div></div></div><div class="tip-box"><strong>💡 Strategy</strong>Generate a punchy chorus first, then use "Continue from beginning" to add a verse before it. This often produces better structures than prompting a full song at once.</div>`,
+q:"What does Continue Clip do?",opts:["Loops the song","Creates an unrelated song","Extends the song from where it ended","Downloads the song"],ans:2},
+
+{t:"Downloading your audio from Suno",tags:["suno"],h:"Downloading audio",
+b:`<div class="step-box"><h4>Steps</h4><div class="step"><div class="sn">1</div><div>Go to <strong style="color:#fff">My Library</strong></div></div><div class="step"><div class="sn">2</div><div>Click the <strong style="color:#fff">⋯ menu</strong></div></div><div class="step"><div class="sn">3</div><div>Select <strong style="color:#fff">Download → Audio (.mp3 or .wav)</strong></div></div></div><div class="tip-box"><strong>💡 MP3 vs WAV</strong>WAV is uncompressed and highest quality. For Ableton work WAV is preferable, but MP3 at 320 kbps is fine for learning.</div>`,
+q:"Which format gives the best audio quality for Ableton?",opts:["MP3","AAC","WAV","OGG"],ans:2},
+
+{t:"Mini project: build a 3-clip song idea",tags:["suno","project"],h:"Mini project",
+b:`<div class="step-box"><h4>Brief</h4><div class="step"><div class="sn">1</div><div><strong style="color:#fff">Clip 1 — Verse:</strong> Calm, instrumental or light vocal</div></div><div class="step"><div class="sn">2</div><div><strong style="color:#fff">Clip 2 — Chorus:</strong> More energetic, hookier. Use <span class="key">[Chorus]</span></div></div><div class="step"><div class="sn">3</div><div><strong style="color:#fff">Clip 3 — Outro:</strong> Use Continue Clip from chorus, wind down</div></div><div class="step"><div class="sn">4</div><div>Download all three into a clearly named folder</div></div></div><div class="tip-box"><strong>🎉 Done!</strong>These three clips are your raw material for the Ableton modules ahead.</div>`,
+q:"Which clip is recommended to generate first?",opts:["Intro","Verse","Chorus","Outro"],ans:2}
+]},
+{title:"Module 3 — Ableton Live Lite basics",meta:"7 lessons · ~1.75 hrs",lessons:[
+{t:"Tour of the Ableton interface",tags:["ableton"],h:"Tour of the Ableton interface",
+b:`<ul><li><strong style="color:#fff">Session View:</strong> Grid of clips for improvising. Press <span class="key">Tab</span> to switch.</li><li><strong style="color:#fff">Arrangement View:</strong> Timeline for finished songs — your main workspace.</li><li><strong style="color:#fff">Browser (left):</strong> Instruments, effects, samples</li><li><strong style="color:#fff">Track area (centre):</strong> Audio and MIDI clips</li><li><strong style="color:#fff">Mixer (bottom/right):</strong> Volume, pan, sends</li><li><strong style="color:#fff">Transport bar (top):</strong> Play, stop, record, BPM</li></ul><div class="tip-box"><strong>💡 Don't be overwhelmed</strong>Ableton has hundreds of features. This course uses about 10% — enough to make excellent tracks.</div>`,
+q:"Which view is best for building a finished song?",opts:["Session View","Browser","Arrangement View","Device View"],ans:2},
+
+{t:"Importing Suno audio into Ableton",tags:["ableton","suno"],h:"Importing Suno audio",
+b:`<div class="step-box"><h4>Drag and drop</h4><div class="step"><div class="sn">1</div><div>Open Ableton in <strong style="color:#fff">Arrangement View</strong></div></div><div class="step"><div class="sn">2</div><div>Open your file browser alongside Ableton</div></div><div class="step"><div class="sn">3</div><div>Drag .mp3 or .wav into the timeline — a new audio track is created automatically</div></div></div><div class="tip-box"><strong>💡 Warping</strong>When importing, Ableton may ask to warp the audio to your project BPM. Click Yes — this keeps everything in time.</div>`,
+q:"What does Ableton create automatically when you drag audio into the Arrangement?",opts:["MIDI track","Return track","New audio track","Master track"],ans:2},
+
+{t:"Warping audio to your project BPM",tags:["ableton"],h:"Warping audio",
+b:`<div class="step-box"><h4>Setup</h4><div class="step"><div class="sn">1</div><div>Double-click your clip → opens <strong style="color:#fff">Clip View</strong></div></div><div class="step"><div class="sn">2</div><div>Ensure <strong style="color:#fff">Warp</strong> button is lit</div></div><div class="step"><div class="sn">3</div><div>If it sounds off, click <strong style="color:#fff">Auto-Warp</strong></div></div></div><p>Keep warp mode on <strong style="color:#fff">Complex Pro</strong> for full Suno mixes — best quality for polyphonic audio.</p>`,
+q:"Which Warp mode is best for full Suno mixes?",opts:["Beats","Tones","Re-Pitch","Complex Pro"],ans:3},
+
+{t:"Clips, tracks, and the timeline",tags:["ableton"],h:"Clips, tracks and the timeline",
+b:`<p><strong style="color:#fff">Tracks</strong> run horizontally. <strong style="color:#fff">Clips</strong> are the coloured blocks on each track.</p><ul><li><strong style="color:#fff">Move:</strong> Click and drag</li><li><strong style="color:#fff">Duplicate:</strong> <span class="key">Cmd/Ctrl+D</span></li><li><strong style="color:#fff">Split:</strong> Place playhead + <span class="key">Cmd/Ctrl+E</span></li><li><strong style="color:#fff">Delete:</strong> Select + <span class="key">Backspace</span></li></ul>`,
+q:"What shortcut duplicates a clip?",opts:["Cmd/Ctrl+C","Cmd/Ctrl+D","Cmd/Ctrl+T","Cmd/Ctrl+P"],ans:1},
+
+{t:"Setting BPM and time signature",tags:["ableton"],h:"BPM and time signature",
+b:`<div class="step-box"><h4>Setting BPM</h4><div class="step"><div class="sn">1</div><div>Find the BPM in the <strong style="color:#fff">Transport bar</strong></div></div><div class="step"><div class="sn">2</div><div>Click and type, or drag up/down</div></div><div class="step"><div class="sn">3</div><div>Leave time signature at <strong style="color:#fff">4/4</strong> for almost all popular music</div></div></div><div class="tip-box"><strong>💡 BPM ranges</strong>Lo-fi: 70–90 · Pop: 100–130 · House: 120–130 · Trap: 130–160 · D&B: 160–180</div>`,
+q:"Most common time signature in popular music?",opts:["3/4","5/4","4/4","6/8"],ans:2},
+
+{t:"EQ Eight: basic equalisation",tags:["ableton"],h:"EQ Eight",
+b:`<ul><li><strong style="color:#fff">Bass (20–250 Hz):</strong> Kick, bass</li><li><strong style="color:#fff">Low-mids (250 Hz–2 kHz):</strong> Body, warmth, vocals</li><li><strong style="color:#fff">Highs (2–20 kHz):</strong> Presence, air, brightness</li></ul><div class="step-box"><h4>Adding EQ Eight</h4><div class="step"><div class="sn">1</div><div>Browser → Audio Effects → <strong style="color:#fff">EQ Eight</strong> → drag to track</div></div><div class="step"><div class="sn">2</div><div>Click graph to add points and drag up/down</div></div></div><div class="tip-box"><strong>💡 Subtlety</strong>EQ adjustments of 1–3 dB are usually all you need.</div>`,
+q:"Which frequency range contains kick drum and bass?",opts:["2 kHz–10 kHz","500 Hz–1 kHz","20–250 Hz","10–20 kHz"],ans:2},
+
+{t:"Adding loops and samples alongside Suno audio",tags:["ableton","suno"],h:"Adding loops and samples",
+b:`<div class="step-box"><h4>Finding loops</h4><div class="step"><div class="sn">1</div><div>Browser → <strong style="color:#fff">Packs → Core Library</strong></div></div><div class="step"><div class="sn">2</div><div>Browse Drums or Melodic — click to preview at your project BPM</div></div><div class="step"><div class="sn">3</div><div>Drag into a new track</div></div></div><div class="tip-box"><strong>💡 Key matching</strong>For melodic loops, match the key of your Suno track. Drums are key-independent.</div>`,
+q:"Where do you find Ableton's built-in loops?",opts:["The Mixer","Core Library in Packs","Preferences","Device View"],ans:1}
+]},
+{title:"Module 4 — Arranging and mixing",meta:"5 lessons · ~1.5 hrs",lessons:[
+{t:"Building a song structure",tags:["ableton","project"],h:"Building a song structure",
+b:`<ul><li><strong style="color:#fff">Intro (4–8 bars):</strong> Stripped-back, set the mood</li><li><strong style="color:#fff">Verse 1 (8–16 bars):</strong> Tell the story, lower energy</li><li><strong style="color:#fff">Chorus 1 (8–16 bars):</strong> Emotional peak, catchiest material</li><li><strong style="color:#fff">Verse 2 (8–16 bars):</strong> Continue the story</li><li><strong style="color:#fff">Chorus 2:</strong> Often slightly bigger</li><li><strong style="color:#fff">Bridge (optional):</strong> Contrast before final chorus</li><li><strong style="color:#fff">Final Chorus + Outro:</strong> Big finish, wind down</li></ul><div class="tip-box"><strong>💡 Length</strong>Aim for 2.5–4 minutes. Streaming platforms favour this range.</div>`,
+q:"Which section is typically the emotional peak?",opts:["Verse","Intro","Bridge","Chorus"],ans:3},
+
+{t:"Volume, panning, and the mixer",tags:["ableton"],h:"Volume, panning, mixer",
+b:`<div class="step-box"><h4>Basic approach</h4><div class="step"><div class="sn">1</div><div>Start all volumes at 0 dB (unity gain)</div></div><div class="step"><div class="sn">2</div><div>Play everything together, identify what is too loud</div></div><div class="step"><div class="sn">3</div><div>Reduce loud tracks rather than boosting quiet ones</div></div><div class="step"><div class="sn">4</div><div>Keep master output below <strong style="color:#fff">-3 dB</strong></div></div></div><div class="tip-box"><strong>💡 Mix quietly</strong>Our ears exaggerate bass and treble at high volumes. Mixing at low volume gives more accurate results.</div>`,
+q:"Why keep master output below -3 dB?",opts:["Sounds better","Leaves headroom, prevents clipping on export","Ableton requires it","Saves CPU"],ans:1},
+
+{t:"Reverb and delay",tags:["ableton"],h:"Reverb and delay",
+b:`<p><strong style="color:#fff">Reverb</strong> — simulates a physical space. <strong style="color:#fff">Delay</strong> — rhythmic echoes.</p><div class="step-box"><h4>Adding Reverb</h4><div class="step"><div class="sn">1</div><div>Browser → Audio Effects → <strong style="color:#fff">Reverb</strong> → drag to track</div></div><div class="step"><div class="sn">2</div><div>Reduce Dry/Wet to ~15–25%</div></div></div><p><strong style="color:#fff">Pro tip:</strong> Use Return Tracks (<span class="key">Cmd/Ctrl+Alt+T</span>) and send multiple tracks to one shared reverb for a cohesive sound.</p>`,
+q:"What simulates the acoustic echo of a physical space?",opts:["Compressor","Reverb","EQ","Limiter"],ans:1},
+
+{t:"Basic compression",tags:["ableton"],h:"Compression basics",
+b:`<ul><li><strong style="color:#fff">Threshold:</strong> Level above which compression starts</li><li><strong style="color:#fff">Ratio:</strong> How aggressively it compresses. 2:1 gentle, 10:1 heavy</li><li><strong style="color:#fff">Attack:</strong> How quickly it responds</li><li><strong style="color:#fff">Release:</strong> How quickly it stops</li></ul><div class="step-box"><h4>Starting settings</h4><div class="step"><div class="sn">1</div><div>Ratio 2:1 · Threshold -12 dB · Attack 10 ms · Release 100 ms</div></div><div class="step"><div class="sn">2</div><div>Aim for 3–6 dB gain reduction on peaks</div></div></div><div class="tip-box"><strong>💡 Less is more</strong>Over-compression is the most common beginner mistake. Start gentle.</div>`,
+q:"What does the Threshold knob control?",opts:["Response speed","Pitch","The volume level where compression starts","Reverb tail"],ans:2},
+
+{t:"Automation and exporting your track",tags:["ableton","project"],h:"Automation and exporting",
+b:`<p><strong style="color:#fff">Automation</strong> records parameter changes over time — volume, panning, effects.</p><div class="step-box"><h4>Automation</h4><div class="step"><div class="sn">1</div><div>Press <span class="key">A</span> to toggle Automation Mode</div></div><div class="step"><div class="sn">2</div><div>Pencil tool (<span class="key">B</span>) to draw points on track lanes</div></div></div><p><strong style="color:#fff">Export:</strong> File → Export Audio/Video (<span class="key">Cmd/Ctrl+Shift+R</span>) → Master, WAV, 24-bit, Normalise on.</p>`,
+q:"Which shortcut toggles Automation Mode?",opts:["T","Q","A","Z"],ans:2}
+]},
+{title:"Module 5 — Sharing and next steps",meta:"2 lessons · ~30 min",lessons:[
+{t:"Sharing on SoundCloud, YouTube, and social media",tags:["project"],h:"Sharing your track",
+b:`<p><strong style="color:#fff">SoundCloud</strong> — best starting platform. Free: 3 hours of uploads, easy to share, great for feedback.</p><p><strong style="color:#fff">YouTube</strong> — largest audience. Upload WAV with static cover image, use genre keywords in title.</p><p><strong style="color:#fff">Instagram/TikTok</strong> — export 30–60 second clip of the best section for Reels/TikTok.</p><div class="tip-box"><strong>💡 Consistency beats perfection</strong>Regular releases build an audience faster than waiting for a perfect track.</div>`,
+q:"Which platform is best for music producers to get early feedback?",opts:["Pinterest","SoundCloud","LinkedIn","Twitch"],ans:1},
+
+{t:"Where to go next",tags:["project"],h:"Where to go next",
+b:`<p>Continue to <strong style="color:#fff">Intermediate</strong> for MIDI, advanced mixing, and EP release — or jump to <strong style="color:#fff">Expert</strong> to master chord theory and dark progressions for Suno.</p><ul><li><strong style="color:#fff">ableton.com/learn</strong> — free Ableton courses</li><li><strong style="color:#fff">musictheory.net</strong> — free, clear music theory</li><li><strong style="color:#fff">YouTube:</strong> In The Mix, Produce Like A Pro, Underdog Electronic Music School</li></ul><div class="tip-box"><strong>🎉 Beginner level complete!</strong>Click Intermediate or Expert above to continue.</div>`,
+q:"What is recommended next after completing Beginner?",opts:["Stop making music","Buy expensive gear","Continue to Intermediate or Expert","Use only Suno from now on"],ans:2}
+]}
+];
+
+const INTERMEDIATE=[
+{title:"Module 6 — Advanced Suno techniques",meta:"5 lessons · ~1.25 hrs",lessons:[
+{t:"Advanced prompt engineering",tags:["suno"],h:"Advanced prompt engineering",
+b:`<ul><li><strong style="color:#fff">Genre + sub-genre:</strong> "dark jazz-hop" not just "jazz"</li><li><strong style="color:#fff">Artist style:</strong> "in the style of [artist]" — Suno approximates production styles well</li><li><strong style="color:#fff">Production descriptors:</strong> "punchy 808s", "glitchy tape saturation", "cold digital production"</li><li><strong style="color:#fff">Dynamics:</strong> "builds from quiet to anthemic", "sparse breakdown after chorus"</li></ul><div class="tip-box"><strong>💡 Negative prompting</strong>Write what you don't want: "no guitar solos", "no rap vocals", "avoid 4-on-the-floor kick". This works more often than you'd expect.</div>`,
+q:"Which describes the best advanced Suno prompt?",opts:["One-word genre","Descriptive genre only","Layering genre, production style, dynamics, and exclusions","Just listing instruments"],ans:2},
+
+{t:"Generating stems and instrumental layers",tags:["suno"],h:"Generating stems and layers",
+b:`<div class="step-box"><h4>Layered workflow</h4><div class="step"><div class="sn int">1</div><div>Generate <strong style="color:#fff">main track</strong> — full production with vocals</div></div><div class="step"><div class="sn int">2</div><div>Generate <strong style="color:#fff">instrumental version</strong> — same style, empty lyrics in Custom Mode</div></div><div class="step"><div class="sn int">3</div><div>Generate <strong style="color:#fff">minimal version</strong> — just keys and bass</div></div><div class="step"><div class="sn int">4</div><div>Layer in Ableton: full for chorus, minimal for verse</div></div></div>`,
+q:"What is the benefit of generating complementary Suno clips?",opts:["Saves credits","Allows dynamic layering in Ableton","Makes clips longer","Auto-mixes them"],ans:1},
+
+{t:"Suno editing and inpainting features",tags:["suno"],h:"Advanced Suno editing",
+b:`<div class="step-box"><h4>Regenerating a specific section</h4><div class="step"><div class="sn int">1</div><div>Open song in Suno's editor</div></div><div class="step"><div class="sn int">2</div><div>Select the time range to replace</div></div><div class="step"><div class="sn int">3</div><div>Enter new prompt for that section only — e.g. "energetic bridge with key change"</div></div><div class="step"><div class="sn int">4</div><div>Preview and compare — keep either version</div></div></div><div class="tip-box"><strong>💡 Suno updates frequently</strong>Check suno.com/blog for latest editing features.</div>`,
+q:"What is the advantage of regenerating a specific section?",opts:["Free","Keeps good parts while fixing what doesn't work","Always better","Creates longer songs"],ans:1},
+
+{t:"Introduction to MIDI in Ableton",tags:["ableton"],h:"Introduction to MIDI",
+b:`<p>MIDI is instructions — which notes to play, how hard, how long. MIDI tracks host software instruments and generate audio in real time.</p><div class="step-box"><h4>Creating a MIDI track</h4><div class="step"><div class="sn int">1</div><div><span class="key">Cmd/Ctrl+Shift+T</span></div></div><div class="step"><div class="sn int">2</div><div>Browser → Instruments → drag one onto the track</div></div><div class="step"><div class="sn int">3</div><div>Double-click in the arrangement to draw a MIDI clip</div></div></div><div class="tip-box"><strong>💡 MIDI + Suno</strong>Use Suno for vocals and full-band texture, add your own MIDI piano chords or synth leads on top for a unique hybrid sound.</div>`,
+q:"What does a MIDI clip show?",opts:["Frequency graph","Note bars in the Piano Roll","Volume envelope","Waveform"],ans:1},
+
+{t:"The Piano Roll: writing and editing MIDI notes",tags:["ableton"],h:"The Piano Roll",
+b:`<div class="step-box"><h4>Basic operations</h4><div class="step"><div class="sn int">1</div><div>Double-click a MIDI clip to open Piano Roll</div></div><div class="step"><div class="sn int">2</div><div>Pencil tool (<span class="key">B</span>) — click to draw notes</div></div><div class="step"><div class="sn int">3</div><div>Drag right edge = change length · drag up/down = change pitch</div></div><div class="step"><div class="sn int">4</div><div><span class="key">Cmd/Ctrl+U</span> to quantise after recording</div></div></div><p><span class="key">Shift+↑/↓</span> transpose semitone · <span class="key">Cmd/Ctrl+↑/↓</span> transpose octave</p>`,
+q:"Dragging a note up or down in the Piano Roll changes its?",opts:["Length","Timing","Pitch","Velocity"],ans:2}
+]},
+{title:"Module 7 — Intermediate mixing",meta:"5 lessons · ~1.5 hrs",lessons:[
+{t:"Gain staging: the foundation of a good mix",tags:["ableton"],h:"Gain staging",
+b:`<p>Gain staging = setting signal levels correctly at every point in your chain. Poor gain staging is the root cause of most mix problems.</p><ul><li>Individual tracks: peaks between <strong style="color:#fff">-18 and -12 dBFS</strong></li><li>After effects: output should match input level</li><li>Master output: peaks at <strong style="color:#fff">-6 dBFS</strong> minimum</li></ul><div class="tip-box"><strong>💡 Utility</strong>Ableton's Utility (Audio Effects) at the start of a device chain is perfect for setting correct input levels before any processing.</div>`,
+q:"Ideal peak range for individual tracks?",opts:["0 to -3 dBFS","-18 to -12 dBFS","-50 to -40 dBFS","-6 to -3 dBFS"],ans:1},
+
+{t:"Sidechain compression",tags:["ableton"],h:"Sidechain compression",
+b:`<div class="step-box"><h4>Setup</h4><div class="step"><div class="sn int">1</div><div>Add Compressor to your pad or bass track</div></div><div class="step"><div class="sn int">2</div><div>Expand it → enable <strong style="color:#fff">Sidechain</strong></div></div><div class="step"><div class="sn int">3</div><div>Set Audio From to the kick drum track</div></div><div class="step"><div class="sn int">4</div><div>Adjust Threshold/Ratio until pad ducks when kick hits</div></div></div>`,
+q:"In sidechain compression, what triggers the compressor?",opts:["The track's own audio","An external signal like a kick","The LFO","The reverb tail"],ans:1},
+
+{t:"Return tracks and effect sends",tags:["ableton"],h:"Return tracks and sends",
+b:`<div class="step-box"><h4>Setting up a reverb Return</h4><div class="step"><div class="sn int">1</div><div><span class="key">Cmd/Ctrl+Alt+T</span> to create a Return track</div></div><div class="step"><div class="sn int">2</div><div>Add Reverb at 100% Dry/Wet to the Return track</div></div><div class="step"><div class="sn int">3</div><div>On each audio track turn up the <strong style="color:#fff">Send A</strong> knob</div></div></div><p>Different send amounts = different reverb depth. All tracks share the same reverb space — the mix feels more cohesive.</p>`,
+q:"What Dry/Wet should reverb on a Return track use?",opts:["0%","50%","100%","Depends on BPM"],ans:2},
+
+{t:"Parallel compression for punch",tags:["ableton"],h:"Parallel compression",
+b:`<p>Blends heavily compressed audio with dry signal — punch and sustain from compressed, natural transients from dry. Especially effective on drums.</p><div class="step-box"><h4>Easiest method</h4><div class="step"><div class="sn int">1</div><div>Add Compressor to your track</div></div><div class="step"><div class="sn int">2</div><div>Set Dry/Wet to 40–60% instead of 100%</div></div><div class="step"><div class="sn int">3</div><div>Use aggressive settings — the blend smooths artefacts</div></div></div>`,
+q:"Main advantage of parallel compression?",opts:["Uses less CPU","Combines compressed punch with dry transients","Removes noise","It is louder"],ans:1},
+
+{t:"Stereo width and mono compatibility",tags:["ableton"],h:"Stereo width",
+b:`<ul><li><strong style="color:#fff">Mid-Side EQ:</strong> Boost highs in Side channel only — adds air without touching mono centre</li><li><strong style="color:#fff">Utility Width:</strong> Above 100% = wider</li><li><strong style="color:#fff">Rule:</strong> Bass and kick MONO. Highs and synths can be wide.</li></ul><div class="tip-box"><strong>⚠️ Mono check</strong>Always check in mono (Mono button on Master). If elements disappear, you have phase cancellation from over-widening.</div>`,
+q:"Which elements should always be mono (centred)?",opts:["Vocals and synths","Bass and kick drum","Hi-hats","Reverb"],ans:1}
+]},
+{title:"Module 8 — Sound design and production",meta:"4 lessons · ~1.25 hrs",lessons:[
+{t:"Simpler and Impulse: Ableton's core instruments",tags:["ableton"],h:"Simpler and Impulse",
+b:`<p><strong style="color:#fff">Simpler</strong> — load any audio file and play it as a pitched instrument. Drag a Suno clip onto a MIDI track — Ableton creates a Simpler automatically.</p><p><strong style="color:#fff">Impulse</strong> — 8-slot drum sampler. Load drum sounds, program with MIDI (C1–G1 slots by default). Slot 1 = Kick (C1), Slot 2 = Snare (D1), Slot 3 = Hi-Hat (E1).</p><div class="tip-box"><strong>💡 Creative sampling</strong>Grab a vocal stab from Suno, load into Simpler, play it as a new melody. One of the fastest ways to make tracks feel personal.</div>`,
+q:"What does Simpler do?",opts:["Creates FM synthesis","Plays any audio file as a pitched instrument","Applies auto-mixing","Generates drum patterns"],ans:1},
+
+{t:"Transitions and builds",tags:["ableton","project"],h:"Transitions and builds",
+b:`<ul><li><strong style="color:#fff">Riser:</strong> Sweeping filter/pitch rise into chorus</li><li><strong style="color:#fff">Drum fill:</strong> Complex pattern on last bar before section change</li><li><strong style="color:#fff">Impact hit:</strong> Loud short hit with reverb tail on first beat of new section</li><li><strong style="color:#fff">Volume dip:</strong> Brief drop right before chorus — makes it "kick in"</li><li><strong style="color:#fff">Filter sweep:</strong> Automate low-pass cutoff upward over last two bars</li></ul><div class="tip-box"><strong>💡 Transitions separate amateur from professional</strong>These are what make a listener feel the arrangement, not just hear it.</div>`,
+q:"What does a riser transition typically do?",opts:["Drops volume suddenly","Creates an upward sweep before a new section","Repeats last bar three times","Adds reverb to kick"],ans:1},
+
+{t:"Mastering basics for release",tags:["ableton","project"],h:"Mastering basics",
+b:`<p><strong style="color:#fff">Chain:</strong> EQ Eight → Multiband Dynamics (gentle) → Limiter</p><p><strong style="color:#fff">Target loudness:</strong></p><ul><li>Spotify / Apple Music: <strong style="color:#fff">-14 LUFS</strong></li><li>YouTube: <strong style="color:#fff">-14 LUFS</strong></li><li>SoundCloud: -8 to -12 LUFS (no normalisation)</li></ul><p>Limiter ceiling: <strong style="color:#fff">-1 dBFS</strong>. Increase input gain until competitive loudness.</p>`,
+q:"What loudness target does Spotify use?",opts:["-6 LUFS","-14 LUFS","-24 LUFS","0 LUFS"],ans:1},
+
+{t:"Organising projects and finishing tracks",tags:["ableton","project"],h:"Organising and finishing",
+b:`<p><strong style="color:#fff">Colours:</strong> Green = drums · Blue = bass · Yellow = melodic · Orange = lead · Purple = vocals · Red = Suno imports</p><p>Always name tracks descriptively. Use <strong style="color:#fff">Collect All and Save</strong> to bundle samples with your project. Save versions: <em>Song_v1.als</em>, <em>Song_v2.als</em>.</p><div class="tip-box"><strong>💡 Finish 20 tracks</strong>The most productive thing a beginner can do is finish 20 imperfect tracks. Each teaches you something the previous didn't. Track 20 will be dramatically better than Track 1.</div>`,
+q:"What does Collect All and Save do?",opts:["Exports tracks","Bundles samples with the project file","Cloud backup","Compresses project"],ans:1}
+]},
+{title:"Module 9 — Release and distribution",meta:"3 lessons · ~45 min",lessons:[
+{t:"Cover art, metadata, and distribution",tags:["project"],h:"Release workflow",
+b:`<p><strong style="color:#fff">Cover art:</strong> Minimum 3000×3000 px JPEG or PNG. Free tools: Canva, Adobe Express. Simple bold designs work best at small sizes.</p><p><strong style="color:#fff">Metadata:</strong> Embed title, artist, genre, year. Use Mp3tag (Windows) or Kid3 (Mac/Windows).</p><p><strong style="color:#fff">Distribution:</strong> DistroKid / TuneCore / RouteNote for streaming. SoundCloud for direct sharing. Bandcamp for direct sales (15% revenue share).</p><div class="tip-box"><strong>💡 AI content policy</strong>Check your distributor's current AI music policy before uploading commercially — policies vary and evolve.</div>`,
+q:"Minimum cover art size for streaming platforms?",opts:["500×500","1000×1000","3000×3000","5000×5000"],ans:2},
+
+{t:"Final project: complete and release your EP",tags:["suno","ableton","project"],h:"Final project: release your EP",
+b:`<div class="step-box"><h4>Checklist</h4><div class="step"><div class="sn int">1</div><div>Three linked Suno tracks, generated and downloaded</div></div><div class="step"><div class="sn int">2</div><div>Each arranged with transitions in Ableton</div></div><div class="step"><div class="sn int">3</div><div>At least one track includes MIDI elements</div></div><div class="step"><div class="sn int">4</div><div>Mix: gain staged, EQ'd, compressed, reverb on returns</div></div><div class="step"><div class="sn int">5</div><div>Master: Limiter on master, exported at -14 LUFS</div></div><div class="step"><div class="sn int">6</div><div>Cover art 3000×3000, metadata embedded</div></div><div class="step"><div class="sn int">7</div><div>Published to SoundCloud or chosen platform</div></div></div><div class="tip-box"><strong>🎉 Intermediate complete!</strong>Move to Expert to master chord theory and dark progressions.</div>`,
+q:"What loudness target for the EP tracks?",opts:["-6 LUFS","-14 LUFS","0 LUFS","-24 LUFS"],ans:1},
+
+{t:"Where to go next from Intermediate",tags:["project"],h:"Next steps from Intermediate",
+b:`<p>You now have the skills to generate, arrange, mix, master, and release a complete EP. The Expert level takes you deeper into the <strong style="color:#fff">music theory</strong> behind what makes music dark, sad, triumphant, or joyful — and how to control that precisely in Suno.</p><ul><li><strong style="color:#fff">Expert Module 11:</strong> Music theory foundations — notes, scales, intervals</li><li><strong style="color:#fff">Expert Module 12:</strong> All 12 major chords with interactive piano diagrams</li><li><strong style="color:#fff">Expert Module 13:</strong> All 12 minor chords — the full cheat sheet</li><li><strong style="color:#fff">Expert Module 14:</strong> Dark and sad chord progressions — the definitive guide</li><li><strong style="color:#fff">Expert Module 15:</strong> Expert Suno workflow and final project</li></ul>`,
+q:"What does the Expert level focus on?",opts:["Only Ableton features","Music theory and its application to Suno production","Video editing","Sound engineering for vinyl"],ans:1}
+]}
+];
+
+const EXPERT=[
+{title:"Module 11 — Music theory foundations",meta:"5 lessons · ~1.5 hrs",lessons:[
+{t:"Why music theory matters for Suno producers",tags:["theory","suno"],h:"Why theory matters for Suno producers",
+b:`<p>With theory you can:</p><ul><li>Ask Suno for a specific <strong style="color:#fff">key or scale</strong> and know what that means</li><li>Recognise when a Suno output is in the wrong key for your vision</li><li>Describe chord progressions directly in prompts for precise emotional results</li><li>Layer your own MIDI chords on top of Suno audio with confidence</li><li>Understand <em>why</em> a track sounds dark, sad, triumphant, or tense</li></ul><div class="tip-box"><strong>💡 No notation needed</strong>Everything here is practical, prompt-focused theory. Think of it as vocabulary — the more precisely you can describe music, the better Suno responds.</div>`,
+q:"Main benefit of music theory for Suno producers?",opts:["Replaces Suno","Lets you describe and request precise emotional and harmonic results","Required by Ableton","Teaches piano instantly"],ans:1},
+
+{t:"Notes, octaves, and the 12-tone system",tags:["theory","piano"],h:"Notes, octaves, and the 12-tone system",
+b:`<p>Western music uses <strong style="color:#fff">12 unique notes</strong>: <strong style="color:#fff">C, C#, D, D#, E, F, F#, G, G#, A, A#, B</strong> — then they repeat at higher or lower pitches. An <strong style="color:#fff">octave</strong> is the distance from one C to the next C.</p><p><strong style="color:#fff">Sharps (#) and flats (b):</strong> A sharp raises a note one semitone. A flat lowers it. C# and Db are the same pitch — just named differently. The black keys on a piano are the sharps/flats.</p><div class="piano-wrap"><div class="piano-title">All 12 notes on one octave (C4)</div>${buildPiano(['C','D','E','F','G','A','B','C#','D#','F#','G#','A#'],'a')}</div>`,
+q:"How many unique notes in Western music before they repeat?",opts:["7","8","12","24"],ans:2},
+
+{t:"What is a scale? Major and minor",tags:["theory"],h:"Scales: major and minor",
+b:`<p><strong style="color:#fff">Major scale</strong> — pattern: Whole, Whole, Half, Whole, Whole, Whole, Half. Sounds <strong style="color:#fff">bright, happy, resolved</strong>. C Major: C–D–E–F–G–A–B (all white keys).</p><p><strong style="color:#fff">Minor scale</strong> — pattern: Whole, Half, Whole, Whole, Half, Whole, Whole. Sounds <strong style="color:#fff">dark, sad, emotional</strong>. A Minor: A–B–C–D–E–F–G (also all white keys).</p><p>C Major and A Minor share the same notes — they are <strong style="color:#fff">relative</strong> to each other.</p><div class="tip-box"><strong>💡 Suno tip</strong>Include the key in prompts: "in A minor, melancholy indie folk" or "in C major, uplifting pop anthem". Suno respects key requests very reliably.</div>`,
+q:"Which scale sounds bright, happy, and resolved?",opts:["Minor","Diminished","Major","Chromatic"],ans:2},
+
+{t:"Intervals: the building blocks of chords",tags:["theory","piano"],h:"Intervals",
+b:`<ul><li><strong style="color:#fff">Minor 2nd (1 st):</strong> Extremely tense — horror dissonance</li><li><strong style="color:#fff">Minor 3rd (3 st):</strong> Dark, sad — defines a minor chord</li><li><strong style="color:#fff">Major 3rd (4 st):</strong> Bright, happy — defines a major chord</li><li><strong style="color:#fff">Perfect 5th (7 st):</strong> Open, powerful, stable</li><li><strong style="color:#fff">Octave (12 st):</strong> Perfectly consonant</li></ul><p><strong style="color:#fff">Major chord:</strong> Root + 4 semitones + 7 semitones (e.g. C+E+G = C Major)</p><p><strong style="color:#fff">Minor chord:</strong> Root + 3 semitones + 7 semitones (e.g. A+C+E = A Minor)</p>`,
+q:"A minor chord is built from root + minor 3rd + ?",opts:["Major 3rd","Diminished 5th","Perfect 5th","Octave"],ans:2},
+
+{t:"Keys, key signatures, and writing in a key",tags:["theory","suno"],h:"Keys",
+b:`<p>A <strong style="color:#fff">key</strong> defines the home note and the scale that surrounds it. Every major key has a <strong style="color:#fff">relative minor</strong> sharing the same notes: C Major ↔ A Minor · G Major ↔ E Minor · F Major ↔ D Minor.</p><p><strong style="color:#fff">Suno key prompts:</strong></p><ul><li>"in the key of D minor" — dark and classical</li><li>"in E minor" — moody, natural for guitar</li><li>"in Ab major" — lush, gospel and soul</li><li>"modulating from A minor to C major in the chorus" — Suno handles modulations!</li></ul><div class="tip-box"><strong>💡 Circle of Fifths</strong>Adjacent keys on the Circle of Fifths share almost all notes — smooth key changes. Search "circle of fifths" for a visual reference.</div>`,
+q:"What is the relative minor of C Major?",opts:["E Minor","G Minor","A Minor","D Minor"],ans:2}
+]},
+{title:"Module 12 — Major chord cheat sheet",meta:"3 lessons · ~1 hr",lessons:[
+{t:"Understanding major chords: structure and feel",tags:["theory","piano"],h:"Major chords: structure and feel",
+b:`<p>A major chord = <strong style="color:#fff">Root + Major 3rd (4 semitones) + Perfect 5th (7 semitones)</strong>. Sounds bright, happy, open, and resolved.</p><p><strong style="color:#fff">Using major chords in Suno:</strong> Prompt for major keys ("in C major", "in G major anthem") combined with words like "triumphant", "hopeful", "uplifting", "anthemic".</p><div class="tip-box"><strong>💡 Formula</strong>Any major chord = Root + Root+4st + Root+7st<br>D Major = D + F# + A</div>`,
+q:"What interval above the root is the major third?",opts:["3 semitones","4 semitones","5 semitones","7 semitones"],ans:1},
+
+{t:"All 12 major chords — interactive cheat sheet",tags:["theory","piano"],h:"All 12 major chords",
+b:`<p>All 12 major chords with notes and piano diagrams. The gold keys show the three notes of each chord.</p>`+makeCheatSheet(MAJOR_CHORDS,'a','#ffd700'),
+q:"Notes of G Major?",opts:["G–A–B","G–Bb–D","G–B–D","G–B–Db"],ans:2},
+
+{t:"Major chord progressions: the most used patterns",tags:["theory","suno"],h:"Major chord progressions",
+b:`<p>Roman numerals number chords in a key: in C Major — I=C, II=Dm, III=Em, IV=F, V=G, VI=Am.</p>`+makeProgTable([
+{name:"I–V–vi–IV",key:"C Major",chords:"C–G–Am–F",feel:"The most used pop progression. Works for almost any uplifting genre. Prompt: 'I V vi IV pop anthem in C major'",tags:[{label:"Pop",cls:"pb-pop"}]},
+{name:"I–IV–V–I",key:"G Major",chords:"G–C–D–G",feel:"Classic rock and country resolution. Prompt: 'country rock in G major, I IV V'",tags:[{label:"Pop",cls:"pb-pop"}]},
+{name:"I–vi–IV–V",key:"C Major",chords:"C–Am–F–G",feel:"50s doo-wop to modern pop. Nostalgic, romantic.",tags:[{label:"Pop",cls:"pb-pop"}]},
+{name:"IV–I–V–vi",key:"G Major",chords:"C–G–D–Em",feel:"Emotional anthem, power ballads and film scores.",tags:[{label:"Pop",cls:"pb-pop"}]},
+]),
+q:"In C Major, what is the IV chord?",opts:["G","Am","F","Em"],ans:2}
+]},
+{title:"Module 13 — Minor chord cheat sheet",meta:"3 lessons · ~1 hr",lessons:[
+{t:"Understanding minor chords: structure and emotional depth",tags:["theory","piano"],h:"Minor chords: structure and feel",
+b:`<p>A minor chord = <strong style="color:#fff">Root + Minor 3rd (3 semitones) + Perfect 5th (7 semitones)</strong>. One semitone lower than major — but dramatically different emotionally. Sounds sad, dark, introspective, mysterious.</p><div class="tip-box"><strong>💡 The saddest keys</strong>D minor is historically called "the saddest key" — used by Mozart, Beethoven, and Metallica for their most intense pieces. F minor and C# minor are also deeply emotional in modern production.</div>`,
+q:"What creates a minor chord instead of major?",opts:["Major 3rd (4st)","Minor 3rd (3st)","Diminished 5th","Major 7th"],ans:1},
+
+{t:"All 12 minor chords — interactive cheat sheet",tags:["theory","piano"],h:"All 12 minor chords",
+b:`<p>All 12 minor chords with notes and piano diagrams. The purple keys show the three notes of each minor chord.</p>`+makeCheatSheet(MINOR_CHORDS,'am','#c084fc'),
+q:"Notes of D Minor?",opts:["D–F#–A","D–F–A","D–Eb–A","D–F–Ab"],ans:1},
+
+{t:"Minor chord progressions for every mood",tags:["theory","suno"],h:"Minor chord progressions",
+b:`<p>In minor keys: i = minor tonic, III = major 3rd, iv = minor 4th, V or v = dominant, bVI = flattened 6th, bVII = flattened 7th.</p>`+makeProgTable([
+{name:"i–VII–VI–VII",key:"A Minor",chords:"Am–G–F–G",feel:"Medieval, epic, cinematic loop. Suno: 'epic orchestral in A minor, i VII VI VII'",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"i–VI–III–VII",key:"A Minor",chords:"Am–F–C–G",feel:"Modern pop-minor. The C major chord brings temporary light into the darkness.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"i–iv–i–V",key:"D Minor",chords:"Dm–Gm–Dm–A",feel:"Classical minor cadence. Pure melancholy. Baroque to modern classical-influenced.",tags:[{label:"Sad",cls:"pb-sad"},{label:"Jazz",cls:"pb-jazz"}]},
+{name:"i–VI–VII–i",key:"E Minor",chords:"Em–C–D–Em",feel:"Rock anthem in minor. Powerful and emotional. Radiohead, Muse territory.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"ii–V–i (jazz)",key:"D Minor",chords:"Em7b5–A7–Dm",feel:"Jazz minor cadence. Sophisticated, noir. Suno: 'jazz noir in D minor, ii V i'",tags:[{label:"Jazz",cls:"pb-jazz"}]},
+]),
+q:"What is chord VII in A Minor?",opts:["F","E","G","B"],ans:2}
+]},
+{title:"Module 14 — Dark and sad chord progressions",meta:"5 lessons · ~1.5 hrs",lessons:[
+{t:"The anatomy of a dark chord progression",tags:["theory","suno"],h:"What makes a chord progression dark?",
+b:`<p>Darkness in music comes from <strong style="color:#fff">the movement between chords</strong>, the bass line, dissonances added, and chords avoided.</p><ul><li><strong style="color:#fff">Descending bass lines:</strong> Bass moving stepwise down = inevitability and fall</li><li><strong style="color:#fff">Flattened 6th (bVI):</strong> The major chord built on the bVI sounds haunting and cinematic</li><li><strong style="color:#fff">Diminished chords:</strong> Stacked minor thirds — intensely tense, used in horror, noir</li><li><strong style="color:#fff">Suspended chords (sus2, sus4):</strong> Replace the 3rd — unresolved tension, floaty unease</li><li><strong style="color:#fff">Avoiding resolution:</strong> Ending on V instead of returning to i — listener left hanging</li></ul><div class="tip-box"><strong>💡 Suno dark prompt tip</strong>Describe emotional quality AND chord/key language: "descending minor in C minor, dark cinematic, no resolution" or "D minor with diminished chords, noir jazz".</div>`,
+q:"Which element most creates 'fall and inevitability' in dark music?",opts:["Fast tempo","Descending bass lines","Major chords","High pitched instruments"],ans:1},
+
+{t:"Classic dark progressions — the definitive list",tags:["theory","suno"],h:"Classic dark progressions",
+b:makeProgTable([
+{name:"i–bVII–bVI–bVII",key:"C Minor",chords:"Cm–Bb–Ab–Bb",feel:"Ominous loop. The Ab (bVI) chord gives supernatural, cinematic quality. Dark electronic, industrial, film score.",tags:[{label:"Dark",cls:"pb-dark"}]},
+{name:"i–bVII–bVI–V (Andalusian)",key:"A Minor",chords:"Am–G–F–E",feel:"Deeply ancient and haunting. Flamenco, metal, dark folk. Metallica's 'Nothing Else Matters' intro uses this.",tags:[{label:"Dark",cls:"pb-dark"}]},
+{name:"i–iv–bVII–bVI",key:"D Minor",chords:"Dm–Gm–C–Bb",feel:"Medieval darkness. Inevitable descent. RPG game music, horror ambient, dark orchestral.",tags:[{label:"Dark",cls:"pb-dark"}]},
+{name:"bVI–bVII–i",key:"C Minor",chords:"Ab–Bb–Cm",feel:"Epic minor cadence. Two-chord build then crash into the tonic. Cinematic trailer music staple.",tags:[{label:"Dark",cls:"pb-dark"}]},
+{name:"i–i/bVII–bVI–i/V",key:"D Minor",chords:"Dm–Dm/C–Bb–Dm/A",feel:"Descending bass over static chord. Slow sinking — deeply melancholy and intimate.",tags:[{label:"Sad",cls:"pb-sad"},{label:"Dark",cls:"pb-dark"}]},
+{name:"i–bVI–III–bVII",key:"A Minor",chords:"Am–F–C–G",feel:"Bittersweet, longing, nostalgic. The most emotionally versatile minor progression. Hundreds of hit songs.",tags:[{label:"Sad",cls:"pb-sad"}]},
+]),
+q:"The Andalusian cadence (i–bVII–bVI–V) originates from which genre?",opts:["Jazz","Pop","Flamenco/Spanish guitar","Reggae"],ans:2},
+
+{t:"Sad chord progressions that break hearts",tags:["theory","suno"],h:"Sad chord progressions",
+b:`<p>Pure sadness often comes from <strong style="color:#fff">unresolved longing</strong> — progressions reaching for something they can't quite grasp.</p>`+makeProgTable([
+{name:"i–bVI–bIII–bVII",key:"A Minor",chords:"Am–F–C–G",feel:"Most emotionally versatile minor progression. Bittersweet, longing, nostalgic. Used in countless sad pop and indie hits.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"I–iii–IV–iv (borrowed iv)",key:"C Major",chords:"C–Em–F–Fm",feel:"The Fm (borrowed iv) is one of the most powerful emotional moves in pop. Sounds like the bottom drops out. The Beatles, Radiohead, countless film scores.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"vi–IV–I–V",key:"C Major",chords:"Am–F–C–G",feel:"Starts on vi (minor) — gives even a major key a melancholy quality. Used in hundreds of emotional pop songs.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"I–V–vi–iii–IV",key:"C Major",chords:"C–G–Am–Em–F",feel:"The iii chord (Em) introduces minor quality into a bright progression. Wistful, nostalgic, bittersweet.",tags:[{label:"Sad",cls:"pb-sad"}]},
+{name:"i–bVI–III–bVII",key:"F Minor",chords:"Fm–Db–Ab–Eb",feel:"Deep soul sadness. The Ab (bIII) brings brief light before returning to darkness. Gospel-influenced R&B grief.",tags:[{label:"Sad",cls:"pb-sad"}]},
+]),
+q:"What makes the borrowed iv chord emotionally powerful?",opts:["It is louder","It introduces a minor shadow into a major context","It resolves to the tonic","It speeds up the rhythm"],ans:1},
+
+{t:"Using progressions directly in Suno prompts",tags:["theory","suno"],h:"Using progressions in Suno prompts",
+b:`<div class="step-box"><h4>Dark Cinematic</h4><div class="step"><div class="sn exp">1</div><div><em style="color:#c084fc">"dark cinematic orchestral, C minor, Cm–Bb–Ab–Bb progression, descending bass line, strings and brass, no vocals, building tension"</em></div></div></div><div class="step-box"><h4>Sad Indie Folk</h4><div class="step"><div class="sn exp">2</div><div><em style="color:#c084fc">"sad indie folk in A minor, Am–F–C–G progression, fingerpicked acoustic guitar, intimate female vocals, heartbreak lyrics"</em></div></div></div><div class="step-box"><h4>Emotional Pop Ballad</h4><div class="step"><div class="sn exp">3</div><div><em style="color:#c084fc">"emotional pop ballad in C major with borrowed iv (Fm chord), piano and strings, vi–IV–I–V with shadow Fm, heartbreak"</em></div></div></div><div class="step-box"><h4>Dark Electronic</h4><div class="step"><div class="sn exp">4</div><div><em style="color:#c084fc">"dark electronic in D minor, Andalusian cadence Dm–C–Bb–A, 808 bass, tense synth pads, no resolution, industrial atmosphere"</em></div></div></div><div class="step-box"><h4>Euphoric Anthem</h4><div class="step"><div class="sn exp">5</div><div><em style="color:#c084fc">"euphoric progressive house in D major, I–V–vi–IV (D–A–Bm–G), uplifting synths, festival drop, anthemic male vocals"</em></div></div></div>`,
+q:"Which prompt combination gives Suno the most precise harmonic control?",opts:["Just genre","Genre + mood only","Key + progression + instrumentation + mood + vocal style","Chord names only"],ans:2},
+
+{t:"Modal scales for advanced dark and exotic feels",tags:["theory","suno"],h:"Modal scales",
+b:`<p>Beyond major and minor there are 7 modes — each with a unique character Suno responds to well when named.</p><ul><li><strong style="color:#fff">Dorian:</strong> Minor with raised 6th — cool, jazz, funky dark. "D Dorian jazz-hop, cool and mysterious"</li><li><strong style="color:#fff">Phrygian:</strong> Minor with flat 2nd — Spanish, flamenco, metal, sinister. "E Phrygian, dark and passionate"</li><li><strong style="color:#fff">Lydian:</strong> Major with raised 4th — dreamy, floating, film score wonder. "C Lydian cinematic, wonder and magic"</li><li><strong style="color:#fff">Mixolydian:</strong> Major with flat 7th — rock, bluesy, confident. "G Mixolydian rock anthem"</li><li><strong style="color:#fff">Locrian:</strong> Most dissonant — horror, extreme darkness, experimental. "B Locrian horror ambient"</li></ul>`,
+q:"Which mode is described as 'dreamy, floating, film score wonder'?",opts:["Dorian","Phrygian","Lydian","Mixolydian"],ans:2}
+]},
+{title:"Module 15 — Expert Suno workflow and final project",meta:"4 lessons · ~1.25 hrs",lessons:[
+{t:"Building a complete emotional arc",tags:["suno","theory"],h:"Building an emotional arc",
+b:`<p>At expert level you think about <strong style="color:#fff">emotional journeys</strong> — each section serving a purpose in the overall arc.</p><ul><li><strong style="color:#fff">Tension → Release:</strong> Anxiety through verse (minor, unresolved), release in chorus (major lift). Most hit pop.</li><li><strong style="color:#fff">Descent:</strong> Each section gets progressively darker. Artistic, introspective music.</li><li><strong style="color:#fff">Journey → Return:</strong> Start somewhere, travel far in the bridge, return home transformed.</li></ul><div class="tip-box"><strong>💡 Map it first</strong>Before opening Suno, sketch your arc on paper:<br>Intro [lonely] → Verse [anxious minor] → Pre-chorus [building] → Chorus [bittersweet major release] → Bridge [darkest] → Final chorus [cathartic].<br>Then write separate Suno prompts for each section.</div>`,
+q:"In Tension → Release arc, what typically happens in the chorus?",opts:["Gets darker","Minor deepens","Major lift or harmonic resolution","Vocals stop"],ans:2},
+
+{t:"Combining Suno with MIDI chords in Ableton",tags:["suno","ableton","theory"],h:"Combining Suno + MIDI chords",
+b:`<div class="step-box"><h4>The hybrid workflow</h4><div class="step"><div class="sn exp">1</div><div>Generate a Suno <strong style="color:#fff">instrumental</strong> — just rhythm and texture: "atmospheric drums, no chords, no melody, 90 BPM"</div></div><div class="step"><div class="sn exp">2</div><div>Import into Ableton, match BPM</div></div><div class="step"><div class="sn exp">3</div><div>Create MIDI track with a pad instrument (Operator preset)</div></div><div class="step"><div class="sn exp">4</div><div>Program your chosen chord progression from the cheat sheets into the Piano Roll</div></div><div class="step"><div class="sn exp">5</div><div>Add MIDI bass track playing root notes of each chord</div></div></div><div class="tip-box"><strong>💡 This changes everything</strong>Suno's biggest limitation is imprecise chord control. This workflow removes that limitation entirely — you get Suno's organic texture with your own harmonic vision.</div>`,
+q:"What is the key advantage of the Suno + MIDI hybrid workflow?",opts:["Saves credits","Precise harmonic control over Suno's texture","Makes songs longer","Requires no theory"],ans:1},
+
+{t:"Expert Suno prompt formulas by genre",tags:["suno","theory"],h:"Expert Suno prompt formulas",
+b:`<div class="step-box"><h4>Dark Cinematic</h4><div class="step"><div class="sn exp">▶</div><div><em style="color:#c084fc">"dark cinematic orchestral, D minor Andalusian (Dm–C–Bb–A), descending strings, brass stabs, no vocals, building tension, Hans Zimmer influenced"</em></div></div></div><div class="step-box"><h4>Sad Indie Pop</h4><div class="step"><div class="sn exp">▶</div><div><em style="color:#c084fc">"sad indie pop in A minor, Am–F–C–G, fingerpicked acoustic guitar, melancholy female vocals, intimate bedroom production"</em></div></div></div><div class="step-box"><h4>Dark Electronic</h4><div class="step"><div class="sn exp">▶</div><div><em style="color:#c084fc">"dark minimal techno, C minor, Cm–Bb–Ab–Bb loop, cold synthesisers, 130 BPM kick, no resolution, industrial"</em></div></div></div><div class="step-box"><h4>Emotional Neo-Soul</h4><div class="step"><div class="sn exp">▶</div><div><em style="color:#c084fc">"emotional neo-soul R&B in F minor, Fm–Db–Ab–Eb, warm piano, smooth female vocals, lush strings, gospel-influenced melancholy"</em></div></div></div><div class="step-box"><h4>Euphoric House</h4><div class="step"><div class="sn exp">▶</div><div><em style="color:#c084fc">"euphoric progressive house in D major, I–V–vi–IV (D–A–Bm–G), uplifting synths, festival drop, anthemic vocals"</em></div></div></div>`,
+q:"Which element most precisely controls harmonic/emotional character in a Suno prompt?",opts:["The BPM","The key and chord progression","The vocal style","Producer name reference"],ans:1},
+
+{t:"Expert final project: a fully theorised track",tags:["suno","ableton","theory","project"],h:"Expert final project",
+b:`<div class="step-box"><h4>Checklist</h4><div class="step"><div class="sn exp">1</div><div>Choose a <strong style="color:#fff">key and mode</strong> — e.g. D minor, C Dorian, E Phrygian</div></div><div class="step"><div class="sn exp">2</div><div>Choose a <strong style="color:#fff">chord progression</strong> from the cheat sheets — write it down</div></div><div class="step"><div class="sn exp">3</div><div>Sketch your <strong style="color:#fff">emotional arc</strong> — how does each section feel?</div></div><div class="step"><div class="sn exp">4</div><div>Generate in Suno using expert prompts: key + progression + instrumentation + mood</div></div><div class="step"><div class="sn exp">5</div><div>Import to Ableton, build full arrangement with transitions</div></div><div class="step"><div class="sn exp">6</div><div>Add MIDI chord layer reinforcing your chosen progression</div></div><div class="step"><div class="sn exp">7</div><div>Mix and master — gain staging, EQ, compression, -14 LUFS export</div></div><div class="step"><div class="sn exp">8</div><div>Cover art, metadata, upload and release</div></div></div><div class="tip-box"><strong>🎉 Course complete!</strong>You started with no experience. You can now generate, arrange, mix, master, theorise, and release original music. Every track you finish makes the next one better.</div>`,
+q:"What does planning an emotional arc involve?",opts:["Choosing only one chord","Sketching how each section feels and which chords dominate","Making the track as long as possible","Using only major chords"],ans:1}
+]}
+];
+
+// ── ENGINE ─────────────────────────────────────────────────────
+let done=new Set(JSON.parse(localStorage.getItem('sac3_done')||'[]'));
+let expanded=new Set();
+
+function saveP(){localStorage.setItem('sac3_done',JSON.stringify([...done]));}
+function resetProg(){if(!confirm('Reset all progress?'))return;done.clear();saveP();document.querySelectorAll('.lchk').forEach(c=>{c.classList.remove('done','int','exp');c.innerHTML='';});document.querySelectorAll('.ltitle').forEach(t=>t.classList.remove('done'));updateP();}
+
+function updateP(){
+  const all=[...BEGINNER,...INTERMEDIATE,...EXPERT];
+  const total=all.reduce((a,m)=>a+m.lessons.length,0);
+  const n=done.size;
+  const pct=Math.round(n/total*100);
+  document.getElementById('pt').textContent=n+' of '+total+' lessons complete';
+  document.getElementById('pf').style.width=pct+'%';
+  document.getElementById('pp').textContent=pct+'%';
+  document.getElementById('les-count').textContent=total;
+}
+
+function toggleMod(id){
+  document.getElementById('mb-'+id).classList.toggle('open');
+  document.getElementById('cv-'+id).classList.toggle('open');
+}
+
+function toggleLes(id){
+  const lc=document.getElementById('lc-'+id);
+  const rw=document.getElementById('rw-'+id);
+  if(lc.classList.contains('open')){lc.classList.remove('open');rw.classList.remove('expanded');expanded.delete(id);}
+  else{lc.classList.add('open');rw.classList.add('expanded');expanded.add(id);}
+}
+
+function toggleDone(e,id,lv){
+  e.stopPropagation();
+  const chk=document.getElementById('chk-'+id);
+  const ttl=document.getElementById('ttl-'+id);
+  if(done.has(id)){done.delete(id);chk.classList.remove('done','int','exp');chk.innerHTML='';ttl.classList.remove('done');}
+  else{done.add(id);chk.classList.add('done');if(lv==='int')chk.classList.add('int');if(lv==='exp')chk.classList.add('exp');chk.innerHTML=TICK;ttl.classList.add('done');}
+  saveP();updateP();
+  const pts=id.split('-');const lv2=pts[0];const mi=parseInt(pts[1]);
+  const mods=lv2==='b'?BEGINNER:lv2==='i'?INTERMEDIATE:EXPERT;
+  const cnt=mods[mi].lessons.filter((_,li)=>done.has(lv2+'-'+mi+'-'+li)).length;
+  const pel=document.getElementById('mp-'+lv2+'-'+mi);
+  if(pel)pel.textContent=cnt+'/'+mods[mi].lessons.length;
+}
+
+function aQ(id,chosen,correct,btn){
+  const qc=document.getElementById(id);
+  const qf=document.getElementById(id.replace('Q_ID','QF_'));
+  if(!qc||!qf)return;
+  qc.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  qc.querySelectorAll('.qopt')[correct].classList.add('correct');
+  if(chosen!==correct)btn.classList.add('wrong');
+  qf.style.display='block';
+  if(chosen===correct){qf.className='qfb pass';qf.textContent='✓ Correct!';}
+  else{qf.className='qfb fail';qf.textContent='✗ Not quite — correct answer highlighted.';}
+}
+
+function showLevel(lv){
+  ['beginner','intermediate','expert'].forEach(l=>{
+    document.getElementById('lv-'+l).classList.toggle('hidden',l!==lv);
+  });
+  const lvls=['beginner','intermediate','expert'];
+  document.querySelectorAll('.level-tab').forEach((t,i)=>{
+    t.className='level-tab'+(lvls[i]===lv?' active-'+lvls[i]:'');
+  });
+}
+
+function renderMods(mods,containerId,lv,numOff){
+  const c=document.getElementById(containerId);c.innerHTML='';
+  mods.forEach((mod,mi)=>{
+    const el=document.createElement('div');el.className='module';
+    const cnt=mod.lessons.filter((_,li)=>done.has(lv+'-'+mi+'-'+li)).length;
+    el.innerHTML=`<div class="module-header" onclick="toggleMod('${lv}-${mi}')">
+      <div class="mod-num ${lv==='b'?'beginner':lv==='i'?'intermediate':'expert'}">${mi+numOff}</div>
+      <div class="mod-info"><div class="mod-title">${mod.title}</div><div class="mod-meta">${mod.meta}</div></div>
+      <div class="mod-prog" id="mp-${lv}-${mi}">${cnt}/${mod.lessons.length}</div>
+      <div class="chevron${mi===0?' open':''}" id="cv-${lv}-${mi}">&#8964;</div>
+    </div>
+    <div class="mod-body${mi===0?' open':''}" id="mb-${lv}-${mi}">
+      ${mod.lessons.map((l,li)=>renderLesson(l,lv,mi,li)).join('')}
+    </div>`;
+    c.appendChild(el);
+  });
+}
+
+function renderLesson(l,lv,mi,li){
+  const id=lv+'-'+mi+'-'+li;
+  const isDone=done.has(id);
+  const isExp=expanded.has(id);
+  const tags=(l.tags||[]).map(t=>`<span class="ltag ltag-${t}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('');
+  const doneC=lv==='i'?' int':lv==='exp'?' exp':'';
+  // build quiz with unique IDs
+  const qid='Q_'+id.replace(/-/g,'_');
+  const qfid='QF_'+id.replace(/-/g,'_');
+  const optHtml=(l.opts||[]).map((o,oi)=>`<button class="qopt" onclick="aQ('${qid}',${oi},${l.ans},this)">${o}</button>`).join('');
+  const quizHtml=l.q?`<div class="quiz-section"><div class="quiz-label">Quick check</div><div class="quiz-q">${l.q}</div><div class="quiz-opts" id="${qid}">${optHtml}</div><div id="${qfid}" class="qfb" style="display:none"></div></div>`:'';
+  return `<div class="lesson-row${isExp?' expanded':''}" id="rw-${id}">
+    <div class="lchk${isDone?' done'+doneC:''}" id="chk-${id}" onclick="toggleDone(event,'${id}','${lv==='exp'?'exp':lv==='i'?'int':''}')">${isDone?TICK:''}</div>
+    <div class="lmain" onclick="toggleLes('${id}')">
+      <div class="ltitle${isDone?' done':''}" id="ttl-${id}">${l.t}</div>
+      <div class="ltags">${tags}</div>
+    </div>
+  </div>
+  <div class="lcontent${isExp?' open':''}" id="lc-${id}">
+    <h3>${l.h}</h3>${l.b}${quizHtml}
+  </div>`;
+}
+
+renderMods(BEGINNER,'mc-beginner','b',1);
+renderMods(INTERMEDIATE,'mc-intermediate','i',6);
+renderMods(EXPERT,'mc-expert','exp',11);
+updateP();
+</script>
+</body>
+</html>
